@@ -1,0 +1,113 @@
+@baseUrl = http://127.0.0.1:8000
+
+### 1. 健康与就绪检查
+GET {{baseUrl}}/health
+
+### 2. 仅执行 PDF OCR 转 Markdown（以工可批复为例）
+POST {{baseUrl}}/api/v1/ocr
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="pdf"; filename="6.1工可批复.pdf"
+Content-Type: application/pdf
+
+< ./6.1工可批复.pdf
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 3. OCR + 模板提取：工可立项批复
+POST {{baseUrl}}/api/v1/extract
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="pdf"; filename="6.1工可批复.pdf"
+Content-Type: application/pdf
+
+< ./6.1工可批复.pdf
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="template"; filename="工可立项批复(1).json"
+Content-Type: application/json
+
+< ./工可立项批复(1).json
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 4. OCR + 模板提取：初步设计批复
+POST {{baseUrl}}/api/v1/extract
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="pdf"; filename="7.初步设计批复.pdf"
+Content-Type: application/pdf
+
+< ./7.初步设计批复.pdf
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="template"; filename="初步设计批复(1).json"
+Content-Type: application/json
+
+< ./初步设计批复(1).json
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 5. OCR + 模板提取：施工图设计批复
+POST {{baseUrl}}/api/v1/extract
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="pdf"; filename="11.广市交建【2020】19号关于广武路两阶段施工.pdf"
+Content-Type: application/pdf
+
+< ./11.广市交建【2020】19号关于广武路两阶段施工.pdf
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="template"; filename="施工图设计批复.json"
+Content-Type: application/json
+
+< ./施工图设计批复.json
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### 6. 跳过 OCR，直接基于 Markdown 调试模板提取规则
+POST {{baseUrl}}/api/v1/extract-from-markdown
+Content-Type: application/json
+
+{
+  "markdown": "## 第 1 页\n\n四川省发展和改革委员会文件\n川发改基础〔2019〕368号\n关于国道350线广安枣山至武胜段公路改建工程可行性研究报告的批复\n项目路线全长约55.8公里，另设置武胜连接线约2.9公里。采用设计速度60公里/小时、路基宽度23.5米的双向四车道一级公路标准建设。项目估算总投资约为16.85亿元。\n2019年8月28日",
+  "template": {
+    "title": "工可立项批复",
+    "fields": [
+      {
+        "key": "K039",
+        "label": "办理情况",
+        "type": "select",
+        "value": "",
+        "options": [
+          { "label": "已批复", "value": "已批复" },
+          { "label": "未批复", "value": "未批复" }
+        ]
+      },
+      {
+        "key": "K043",
+        "label": "技术标准",
+        "type": "text",
+        "value": ""
+      },
+      {
+        "key": "K043A",
+        "label": "里程长度（公里）",
+        "type": "number",
+        "value": null
+      },
+      {
+        "key": "K043B",
+        "label": "估算总投资（万元）",
+        "type": "number",
+        "value": null
+      },
+      {
+        "key": "K041",
+        "label": "当前环节预计时间",
+        "type": "text",
+        "value": "",
+        "hintLines": [
+          "已批复填批复文号及时间（如XX〔2026〕XX号，2026.XX）"
+        ]
+      }
+    ]
+  }
+}
