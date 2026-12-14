@@ -17,9 +17,41 @@ class Settings(BaseModel):
     llm_model: str = "deepseek-flash"
     llm_temperature: float = 0.0
     llm_timeout: float = 120.0
+    ocr_base_url: str = "http://192.168.51.50:8780"
+    ocr_model: str = "paddle-v6-medium-gpu"
     ocr_dpi: int = 200
-    ocr_max_concurrency: int = 2
-    max_upload_mb: int = 50
+    ocr_timeout: float = 300.0
+    ocr_max_concurrency: int = 6
+    pdf_max_size_mb: int = 50
+    pdf_fetch_timeout: float = 60.0
+    pdf_allowed_hosts: tuple[str, ...] = ()
+    pdf_allow_private_network: bool = True
+    pdf_local_root: Path | None = None
+
+
+def _parse_optional_path_env(name: str) -> Path | None:
+    """Parse an optional filesystem path from an environment variable."""
+    raw = os.getenv(name, "").strip()
+    return Path(raw).expanduser() if raw else None
+
+
+def _parse_bool_env(name: str, default: bool) -> bool:
+    """Parse an environment variable into a boolean flag."""
+    raw = os.getenv(name)
+    if raw is None or not raw.strip():
+        return default
+    normalized = raw.strip().lower()
+    if normalized in {"1", "true", "yes", "on"}:
+        return True
+    if normalized in {"0", "false", "no", "off"}:
+        return False
+    raise ValueError(f"Invalid boolean value for {name}: {raw!r}")
+
+
+def _parse_host_list_env(name: str) -> tuple[str, ...]:
+    """Parse a comma-separated hostname allowlist from an environment variable."""
+    raw = os.getenv(name, "")
+    return tuple(host.strip().lower() for host in raw.split(",") if host.strip())
 
 
 def load_settings(env_file: Path | None = None) -> Settings:
@@ -39,7 +71,14 @@ def load_settings(env_file: Path | None = None) -> Settings:
         llm_model=os.getenv("LLM_MODEL", "deepseek-flash"),
         llm_temperature=float(os.getenv("LLM_TEMPERATURE", "0.0")),
         llm_timeout=float(os.getenv("LLM_TIMEOUT", "120")),
+        ocr_base_url=os.getenv("OCR_BASE_URL", "http://192.168.51.50:8780").rstrip("/"),
+        ocr_model=os.getenv("OCR_MODEL", "paddle-v6-medium-gpu"),
         ocr_dpi=int(os.getenv("OCR_DPI", "200")),
-        ocr_max_concurrency=int(os.getenv("OCR_MAX_CONCURRENCY", "2")),
-        max_upload_mb=int(os.getenv("MAX_UPLOAD_MB", "50")),
+        ocr_timeout=float(os.getenv("OCR_TIMEOUT", "300")),
+        ocr_max_concurrency=int(os.getenv("OCR_MAX_CONCURRENCY", "6")),
+        pdf_max_size_mb=int(os.getenv("PDF_MAX_SIZE_MB", "50")),
+        pdf_fetch_timeout=float(os.getenv("PDF_FETCH_TIMEOUT", "60")),
+        pdf_allowed_hosts=_parse_host_list_env("PDF_ALLOWED_HOSTS"),
+        pdf_allow_private_network=_parse_bool_env("PDF_ALLOW_PRIVATE_NETWORK", True),
+        pdf_local_root=_parse_optional_path_env("PDF_LOCAL_ROOT"),
     )

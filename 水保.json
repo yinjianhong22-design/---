@@ -1,0 +1,35 @@
+{
+  "title": "水保",
+  "documents":"水土保持批复.pdf",
+  "fields": [
+    {
+      "key": "K033",
+      "label": "办理情况",
+      "type": "select",
+      "value": "已批复",
+      "options": [
+       "已批复",
+       "未批复"
+      ],
+      "datasource": ""
+    },
+    {
+      "key": "K034",
+      "label": "当前进展",
+      "type": "text",
+      "value": "",
+      "datasource": ""
+    },
+    {
+      "key": "K035",
+      "label": "当前环节预计时间",
+      "type": "date",
+      "value": "",
+      "hintLines": [
+        "未批复填当前环节预计完成时间（具体到日20XX.XX.XX）",
+        "已批复填批复文号及时间（如XX〔2026〕XX号，2026.XX）"
+      ],
+      "datasource": ""
+    }
+  ]
+}

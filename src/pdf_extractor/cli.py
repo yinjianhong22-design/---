@@ -22,8 +22,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="pdf-extractor", description="PDF OCR and template extraction CLI")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    single_parser = subparsers.add_parser("single", help="Process a single PDF and template pair")
-    single_parser.add_argument("--pdf", type=Path, required=True, help="Input PDF path")
+    single_parser = subparsers.add_parser("single", help="Process one or more PDFs against a template")
+    single_parser.add_argument("--pdfs", nargs="+", type=Path, required=True, help="Input PDF path(s)")
+    single_parser.add_argument(
+        "--sources",
+        nargs="+",
+        type=str,
+        default=None,
+        help="Optional source address(es) aligned with --pdfs",
+    )
     single_parser.add_argument("--template", type=Path, required=True, help="Input JSON template path")
     _add_common_flags(single_parser)
 
@@ -43,10 +50,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "single":
         results = [
             run_single(
-                pdf_path=args.pdf,
+                pdf_paths=args.pdfs,
                 template_path=args.template,
                 output_dir=args.output,
                 settings=settings,
+                sources=args.sources,
                 skip_ocr_if_exists=args.skip_ocr,
                 ocr_only=args.ocr_only,
             )
@@ -61,7 +69,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
 
     for res in results:
-        print(f"[OK] PDF={res.pdf_path.name} -> MD={res.markdown_path}")
+        pdf_names = ", ".join(p.name for p in res.pdf_paths)
+        md_paths = ", ".join(str(p) for p in res.markdown_paths)
+        print(f"[OK] PDFs=[{pdf_names}] -> MDs=[{md_paths}]")
         if res.json_path is not None:
             print(f"     JSON={res.json_path}")
         for warn in res.warnings:

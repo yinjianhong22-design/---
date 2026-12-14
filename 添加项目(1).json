@@ -1,0 +1,32 @@
+{
+  "title": "添加项目",
+  "项目名称": {
+    "type": "string",
+    "value": "如：XX市XX项目"
+  },
+  "所属区域": {
+    "type": "string",
+    "value": "选择的市州（如：成都市/510100）"
+  },
+  "所属单位": {
+    "type": "object",
+    "properties": {
+      "市州": {
+        "type": "string",
+        "value": "根据所属区域自动带出（如：成都市）"
+      },
+      "单位名称": {
+        "type": "string",
+        "value": "如：公路管理局"
+      }
+    }
+  },
+  "路线等级": {
+    "type": "string / integer",
+    "value": "普通国道/普通省道"
+  },
+  "建设性质": {
+    "type": "string / integer",
+    "value": "新建/改建/扩建"
+  }
+}

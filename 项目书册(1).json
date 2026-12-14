@@ -1,0 +1,249 @@
+{
+  "title": "项目书册",
+  "fields": [
+    {
+      "key": "projectLable",
+      "label": "项目名称",
+      "type": "text",
+      "value": "国道350线广安枣山至武胜段公路改建项目",
+      "hintLines": [
+                  "按“xx项目”格式输出，用中文分号分隔",
+                  "原文未提及的时间节点直接省略，严禁编造或照抄示例"
+                  ],
+      "datasource": ""
+    },
+    {
+      "key": "startPoint",
+      "label": "项目起点",
+      "type": "text",
+      "value": "顺接一期终点 K5+000",
+      "datasource": ""
+    },
+    {
+      "key": "endPoint",
+      "label": "项目止点",
+      "type": "text",
+      "value": "黄磷厂接入 G245 主线",
+      "datasource": ""
+    },
+    {
+      "key": "scaleTotal",
+      "label": "建设规模合计（公里）",
+      "type": "number",
+      "value": "5.485",
+      "datasource": ""
+    },
+    {
+      "key": "scaleNew",
+      "label": "新建（公里）",
+      "type": "number",
+      "value": "5.485",
+      "datasource": ""
+    },
+    {
+      "key": "scaleRebuild",
+      "label": "改建（公里）",
+      "type": "number",
+      "value": "0",
+      "datasource": ""
+    },
+    {
+      "key": "scaleUse",
+      "label": "利用（公里）",
+      "type": "number",
+      "value": "0",
+      "datasource": ""
+    },
+    {
+      "key": "scaleTreat",
+      "label": "路面整治（公里）",
+      "type": "number",
+      "value": "",
+      "datasource": ""
+    },
+    {
+      "key": "techStandard",
+      "label": "技术标准",
+      "type": "select",
+      "value": "一级",
+      "placeholder": "请选择",
+      "options": [
+        "一级" ,
+        "二级" ,
+        "三级"
+      ],
+      "datasource": ""
+    },
+    {
+      "key": "designSpeed",
+      "label": "设计速度",
+      "type": "text",
+      "value": "40 公里/小时",
+      "datasource": ""
+    },
+    {
+      "key": "roadbedWidth",
+      "label": "路基宽度",
+      "type": "text",
+      "value": "8.5 米",
+       "hintLines": [
+                "按“xx米”格式输出，用中文分号分隔",
+                "原文未提及的征地拆迁数据直接省略，严禁编造或照抄示例"
+                ],
+      "datasource": ""
+    },
+    {
+      "key": "pavementType",
+      "label": "路面类型",
+      "type": "select",
+      "value": "沥青混凝土",
+      "placeholder": "请选择",
+      "options": [
+        "沥青混凝土",
+        "水泥混凝土"
+      ],
+      "datasource": ""
+    },
+    {
+      "key": "estInvestment",
+      "label": "估算总投资（亿元）",
+      "type": "number",
+      "value": "2.71",
+      "datasource": ""
+    },
+    {
+      "key": "budgetEstimate",
+      "label": "概算投资（亿元）",
+      "type": "number",
+      "value": "2.72",
+      "datasource": ""
+    },
+    {
+      "key": "budgetInvestment",
+      "label": "预算投资（亿元）",
+      "type": "number",
+      "value": "1.503984",
+      "datasource": ""
+    },
+    {
+      "key": "contractPrice",
+      "label": "合同价（亿元）",
+      "type": "number",
+      "value": "1.078",
+      "datasource": ""
+    },
+    {
+      "key": "startTime",
+      "label": "开工时间",
+      "type": "text",
+      "value": "2021 年 5 月",
+       "hintLines": [
+                "按“xx年xx月”格式输出，用中文分号分隔",
+                "原文未提及的征地拆迁数据直接省略，严禁编造或照抄示例"
+                ],
+      "datasource": ""
+    },
+    {
+      "key": "finishTime",
+      "label": "（计划）完工时间",
+      "type": "text",
+      "value": "2026 年 9 月",
+       "hintLines": [
+                "按“xx年xx月”格式输出，用中文分号分隔",
+                "原文未提及的征地拆迁数据直接省略，严禁编造或照抄示例"
+                ],
+      "datasource": ""
+    },
+    {
+      "key": "contractMonths",
+      "label": "合同工期（月）",
+      "type": "number",
+      "value": "14",
+      "datasource": ""
+    },
+    {
+      "key": "legalEntity",
+      "label": "项目法人单位",
+      "type": "text",
+      "value": "峨边彝族自治县交通投资有限公司",
+      "datasource": ""
+    },
+    {
+      "key": "designOrg",
+      "label": "初步设计单位",
+      "type": "text",
+      "value": "四川省交通勘察设计研究院",
+      "datasource": ""
+    },
+    {
+      "key": "workingDrawOrg",
+      "label": "施工图设计单位",
+      "type": "text",
+      "value": "四川交通设计院",
+      "datasource": ""
+    },
+    {
+      "key": "supervisorUnit",
+      "label": "监理单位",
+      "type": "text",
+      "value": "四川省吉宏工程项目管理有限公司",
+      "datasource": ""
+    },
+    {
+      "key": "contractorUnit",
+      "label": "施工单位",
+      "type": "text",
+      "value": "中铁十二局集团有限公司",
+      "datasource": ""
+    },
+    {
+      "key": "bridge",
+      "label": "桥梁（米/座）",
+      "type": "text",
+      "value": "754 / 2",
+      "datasource": ""
+    },
+    {
+      "key": "bigBridge",
+      "label": "特大桥（米/座）",
+      "type": "text",
+      "value": "0",
+      "datasource": ""
+    },
+    {
+      "key": "specialBridge",
+      "label": "特殊结构桥梁（米/座）",
+      "type": "text",
+      "value": "0",
+      "datasource": ""
+    },
+    {
+      "key": "tunnel",
+      "label": "隧道（米/座）",
+      "type": "text",
+      "value": "0",
+      "datasource": ""
+    },
+    {
+      "key": "longTunnel",
+      "label": "特长隧道（米/座）",
+      "type": "text",
+      "value": "0",
+      "datasource": ""
+    },
+    {
+      "key": "gasTunnel",
+      "label": "瓦斯隧道（米/座）",
+      "type": "text",
+      "value": "0",
+      "datasource": ""
+    },
+    {
+      "key": "planning",
+      "label": "纳入规划或专项方案",
+      "type": "text",
+      "value": "纳入《四川省普通国省干线公路建设规划（2021—2035 年）》",
+      "datasource": ""
+    }
+  ]
+}
